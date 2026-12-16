@@ -17,7 +17,9 @@
       margin: 0;
       padding: 0;
       width: 100%;
-      height: 100dvh;
+      height: 100%;
+      max-width: 100vw;
+      max-height: 100dvh;
       overflow: hidden;
       background-color: #09080d;
       font-family: 'Inter', sans-serif;
@@ -56,32 +58,32 @@
 <body class="relative w-full h-[100dvh] overflow-hidden bg-[#09080d]">
 
   <!-- MAIN GAME CANVAS -->
-  <canvas id="gameCanvas" class="absolute inset-0 z-0"></canvas>
+  <canvas id="gameCanvas" class="fixed inset-0 w-full h-full z-0"></canvas>
 
   <!-- IN-GAME HUD -->
-  <div id="hudLayer" class="hidden absolute inset-0 z-10 pointer-events-none flex flex-col justify-between p-3 sm:p-4">
+  <div id="hudLayer" class="hidden fixed inset-0 w-full h-full z-10 pointer-events-none flex flex-col justify-between p-2.5 sm:p-4 overflow-hidden">
     <!-- Top Bar: Portrait, HP/Shield, Soul Energy, Room Tracker, Camp Button -->
-    <div class="flex items-start justify-between gap-2 w-full">
-      <div class="flex items-center gap-2.5 bg-[#120f1a]/90 border border-amber-700/40 rounded-2xl p-2 shadow-xl backdrop-blur-sm max-w-[76%]">
+    <div class="flex items-start justify-between gap-1.5 w-full">
+      <div class="flex items-center gap-2 bg-[#120f1a]/90 border border-amber-700/40 rounded-2xl p-1.5 sm:p-2 shadow-xl backdrop-blur-sm min-w-0 flex-shrink">
         <!-- Mini Hero Preview -->
-        <div class="relative w-12 h-12 sm:w-14 sm:h-14 rounded-xl bg-gradient-to-b from-stone-800 to-stone-950 border border-amber-500/50 overflow-hidden flex-shrink-0 flex items-center justify-center">
+        <div class="relative w-11 h-11 sm:w-14 sm:h-14 rounded-xl bg-gradient-to-b from-stone-800 to-stone-950 border border-amber-500/50 overflow-hidden flex-shrink-0 flex items-center justify-center">
           <canvas id="hudPortraitCanvas" width="64" height="64" class="w-full h-full"></canvas>
-          <span id="hudLevelBadge" class="absolute bottom-0 right-0 bg-amber-600 text-black text-[10px] font-extrabold px-1.5 rounded-tl-md">Lv1</span>
+          <span id="hudLevelBadge" class="absolute bottom-0 right-0 bg-amber-600 text-black text-[9px] sm:text-[10px] font-extrabold px-1 rounded-tl-md">Lv1</span>
         </div>
 
         <!-- Bars -->
-        <div class="flex flex-col gap-1.5 min-w-[145px] sm:min-w-[200px]">
+        <div class="flex flex-col gap-1 w-[124px] sm:w-[190px]">
           <!-- HP & Shield Bar -->
-          <div class="relative w-full h-4 bg-stone-950 rounded-full border border-stone-700/80 overflow-hidden">
+          <div class="relative w-full h-3.5 sm:h-4 bg-stone-950 rounded-full border border-stone-700/80 overflow-hidden">
             <div id="hpBarFill" class="h-full bg-gradient-to-r from-red-700 via-red-600 to-rose-500 transition-all duration-150" style="width: 100%"></div>
             <div id="shieldBarFill" class="absolute top-0 left-0 h-full bg-cyan-400/55 border-r-2 border-cyan-200 transition-all duration-150" style="width: 0%"></div>
-            <span id="hpBarText" class="absolute inset-0 flex items-center justify-center text-[10px] font-extrabold tracking-wide text-white drop-shadow">200 / 200</span>
+            <span id="hpBarText" class="absolute inset-0 flex items-center justify-center text-[9px] sm:text-[10px] font-extrabold tracking-wide text-white drop-shadow">200 / 200</span>
           </div>
 
           <!-- Soul Energy Bar -->
-          <div class="relative w-full h-3 bg-stone-950 rounded-full border border-purple-900/80 overflow-hidden">
+          <div class="relative w-full h-2.5 sm:h-3 bg-stone-950 rounded-full border border-purple-900/80 overflow-hidden">
             <div id="soulBarFill" class="h-full bg-gradient-to-r from-purple-700 via-fuchsia-600 to-violet-400 transition-all duration-100" style="width: 30%"></div>
-            <span id="soulBarText" class="absolute inset-0 flex items-center justify-center text-[9px] font-bold tracking-wider text-purple-100 drop-shadow">SOUL 30 / 100</span>
+            <span id="soulBarText" class="absolute inset-0 flex items-center justify-center text-[8px] sm:text-[9px] font-bold tracking-wider text-purple-100 drop-shadow">SOUL 30 / 100</span>
           </div>
 
           <!-- XP Bar -->
@@ -92,18 +94,18 @@
       </div>
 
       <!-- Right Status: Floor/Room + Shards + Camp -->
-      <div class="flex flex-col items-end gap-1.5 pointer-events-auto">
-        <div class="flex items-center gap-1.5">
-          <div class="bg-[#120f1a]/90 border border-amber-700/40 rounded-xl px-2.5 py-1.5 text-xs font-bold text-amber-300 flex items-center gap-1 shadow-lg">
+      <div class="flex flex-col items-end gap-1.5 pointer-events-auto flex-shrink-0">
+        <div class="flex items-center gap-1 sm:gap-1.5">
+          <div class="bg-[#120f1a]/90 border border-amber-700/40 rounded-xl px-2 py-1.5 text-[11px] sm:text-xs font-bold text-amber-300 flex items-center gap-1 shadow-lg">
             <span>💎</span>
             <span id="hudShards">0</span>
           </div>
-          <button id="btnOpenCampInRun" class="bg-[#1a1525]/95 active:scale-95 border border-stone-600/70 rounded-xl px-2.5 py-1.5 text-xs font-bold text-stone-200 shadow-lg">
+          <button id="btnOpenCampInRun" class="bg-[#1a1525]/95 active:scale-95 border border-stone-600/70 rounded-xl px-2 py-1.5 text-[11px] sm:text-xs font-bold text-stone-200 shadow-lg whitespace-nowrap">
             ⛺ Camp
           </button>
         </div>
         <!-- 5 Room Pips -->
-        <div class="bg-[#120f1a]/85 border border-stone-700/60 rounded-xl px-2.5 py-1 flex items-center gap-1.5">
+        <div class="bg-[#120f1a]/85 border border-stone-700/60 rounded-xl px-2 py-1 flex items-center gap-1">
           <span id="hudFloorText" class="text-[10px] font-extrabold text-amber-400 uppercase tracking-wider">F1</span>
           <div id="roomPipsContainer" class="flex items-center gap-1"></div>
         </div>
@@ -130,52 +132,52 @@
     <!-- Bottom Controls: Left Touch Hint + Right Thumb Arc (Dash + 3 Spells) -->
     <div class="flex items-end justify-between w-full pb-1 sm:pb-2">
       <!-- Left Hint / Equipped Gear Mini Pills -->
-      <div class="flex flex-col gap-1.5 pointer-events-auto">
-        <div class="flex items-center gap-1.5 bg-[#120f1a]/85 border border-stone-700/60 rounded-xl p-1.5">
-          <div id="miniGearWeapon" class="w-8 h-8 rounded-lg bg-stone-900 border border-stone-600 flex items-center justify-center" title="Weapon"></div>
-          <div id="miniGearArmor" class="w-8 h-8 rounded-lg bg-stone-900 border border-stone-600 flex items-center justify-center" title="Armor"></div>
-          <div id="miniGearRelic" class="w-8 h-8 rounded-lg bg-stone-900 border border-stone-600 flex items-center justify-center" title="Relic"></div>
+      <div class="flex flex-col gap-1 pointer-events-auto">
+        <div class="flex items-center gap-1 bg-[#120f1a]/85 border border-stone-700/60 rounded-xl p-1 sm:p-1.5">
+          <div id="miniGearWeapon" class="w-7 h-7 sm:w-8 sm:h-8 rounded-lg bg-stone-900 border border-stone-600 flex items-center justify-center" title="Weapon"></div>
+          <div id="miniGearArmor" class="w-7 h-7 sm:w-8 sm:h-8 rounded-lg bg-stone-900 border border-stone-600 flex items-center justify-center" title="Armor"></div>
+          <div id="miniGearRelic" class="w-7 h-7 sm:w-8 sm:h-8 rounded-lg bg-stone-900 border border-stone-600 flex items-center justify-center" title="Relic"></div>
         </div>
-        <span class="text-[10px] text-stone-400/80 hidden sm:inline">WASD / Dra venstre side • Space: Dash • 1/2/3: Spells</span>
+        <span class="text-[10px] text-stone-400/80 hidden md:inline">WASD / Dra venstre side • Space: Dash • 1/2/3: Spells</span>
       </div>
 
       <!-- Bottom-Right Thumb Cluster -->
-      <div class="relative w-48 h-44 sm:w-56 sm:h-48 pointer-events-none">
+      <div class="relative w-44 h-40 sm:w-52 sm:h-44 pointer-events-none flex-shrink-0">
         <!-- Dash Button (Bottom Left of cluster) -->
-        <button id="btnDash" class="pointer-events-auto absolute bottom-1 left-2 w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-gradient-to-b from-slate-700 to-slate-900 border-2 border-cyan-400/70 shadow-lg flex flex-col items-center justify-center active:scale-90 transition-transform">
-          <svg class="w-6 h-6 text-cyan-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+        <button id="btnDash" class="pointer-events-auto absolute bottom-0 left-1 w-13 h-13 sm:w-15 sm:h-15 p-2 rounded-full bg-gradient-to-b from-slate-700 to-slate-900 border-2 border-cyan-400/70 shadow-lg flex flex-col items-center justify-center active:scale-90 transition-transform">
+          <svg class="w-5 h-5 sm:w-6 sm:h-6 text-cyan-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
             <path d="M13 5l7 7-7 7M5 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round"/>
           </svg>
-          <span class="text-[9px] font-extrabold text-cyan-200 uppercase">Dash</span>
+          <span class="text-[8px] sm:text-[9px] font-extrabold text-cyan-200 uppercase">Dash</span>
           <div id="dashCdOverlay" class="hidden absolute inset-0 rounded-full bg-black/75 flex items-center justify-center text-xs font-extrabold text-white"></div>
         </button>
 
         <!-- Spell 1: Firestorm (Bottom Right Primary) -->
-        <button id="btnSpell1" class="pointer-events-auto absolute bottom-1 right-1 w-16 h-16 sm:w-[72px] sm:h-[72px] rounded-full bg-gradient-to-b from-orange-700 to-red-950 border-2 border-amber-400 shadow-xl flex flex-col items-center justify-center active:scale-90 transition-transform">
-          <svg class="w-7 h-7 text-amber-200" viewBox="0 0 24 24" fill="currentColor">
+        <button id="btnSpell1" class="pointer-events-auto absolute bottom-0 right-0 w-15 h-15 sm:w-17 sm:h-17 p-2.5 rounded-full bg-gradient-to-b from-orange-700 to-red-950 border-2 border-amber-400 shadow-xl flex flex-col items-center justify-center active:scale-90 transition-transform">
+          <svg class="w-6 h-6 sm:w-7 sm:h-7 text-amber-200" viewBox="0 0 24 24" fill="currentColor">
             <path d="M12 2c.5 3.5 3 5.5 3 9a3 3 0 01-6 0c0-1.5.8-3 1.5-4C8 8.5 6 11.5 6 14.5a6 6 0 0012 0c0-4.5-3.5-8-6-12.5z"/>
           </svg>
-          <span id="spell1Cost" class="text-[10px] font-black text-amber-200">45⚡</span>
+          <span id="spell1Cost" class="text-[9px] sm:text-[10px] font-black text-amber-200">45⚡</span>
           <span id="spell1Rank" class="absolute -top-1 -right-1 bg-amber-500 text-black text-[9px] font-black px-1.5 rounded-full">R1</span>
           <div id="spell1Lock" class="hidden absolute inset-0 rounded-full bg-black/80 flex items-center justify-center text-base">🔒</div>
         </button>
 
         <!-- Spell 2: Void Cleave (Middle Arc) -->
-        <button id="btnSpell2" class="pointer-events-auto absolute bottom-[72px] left-5 w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-gradient-to-b from-purple-700 to-indigo-950 border-2 border-purple-400 shadow-xl flex flex-col items-center justify-center active:scale-90 transition-transform">
-          <svg class="w-6 h-6 text-purple-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+        <button id="btnSpell2" class="pointer-events-auto absolute bottom-[64px] left-4 w-13 h-13 sm:w-15 sm:h-15 p-2 rounded-full bg-gradient-to-b from-purple-700 to-indigo-950 border-2 border-purple-400 shadow-xl flex flex-col items-center justify-center active:scale-90 transition-transform">
+          <svg class="w-5 h-5 sm:w-6 sm:h-6 text-purple-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
             <path d="M14.5 17.5L3 6V3h3l11.5 11.5M13 19l6-6M16 16l4 4M19 21l2-2" stroke-linecap="round" stroke-linejoin="round"/>
           </svg>
-          <span id="spell2Cost" class="text-[10px] font-black text-purple-200">40⚡</span>
+          <span id="spell2Cost" class="text-[9px] sm:text-[10px] font-black text-purple-200">40⚡</span>
           <span id="spell2Rank" class="absolute -top-1 -right-1 bg-purple-400 text-black text-[9px] font-black px-1.5 rounded-full">R1</span>
           <div id="spell2Lock" class="absolute inset-0 rounded-full bg-black/80 flex items-center justify-center text-base">🔒</div>
         </button>
 
         <!-- Spell 3: Arcane Nova (Top Right Arc) -->
-        <button id="btnSpell3" class="pointer-events-auto absolute bottom-[92px] right-2 w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-gradient-to-b from-cyan-700 to-blue-950 border-2 border-cyan-300 shadow-xl flex flex-col items-center justify-center active:scale-90 transition-transform">
-          <svg class="w-6 h-6 text-cyan-100" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+        <button id="btnSpell3" class="pointer-events-auto absolute bottom-[80px] right-1 w-13 h-13 sm:w-15 sm:h-15 p-2 rounded-full bg-gradient-to-b from-cyan-700 to-blue-950 border-2 border-cyan-300 shadow-xl flex flex-col items-center justify-center active:scale-90 transition-transform">
+          <svg class="w-5 h-5 sm:w-6 sm:h-6 text-cyan-100" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
             <polygon points="12 2 15 9 22 12 15 15 12 22 9 15 2 12 9 9 12 2"/>
           </svg>
-          <span id="spell3Cost" class="text-[10px] font-black text-cyan-100">50⚡</span>
+          <span id="spell3Cost" class="text-[9px] sm:text-[10px] font-black text-cyan-100">50⚡</span>
           <span id="spell3Rank" class="absolute -top-1 -right-1 bg-cyan-300 text-black text-[9px] font-black px-1.5 rounded-full">R1</span>
           <div id="spell3Lock" class="absolute inset-0 rounded-full bg-black/80 flex items-center justify-center text-base">🔒</div>
         </button>
@@ -328,8 +330,8 @@
       <!-- TAB 3: SPRITES & ASSETS MANAGER -->
       <div id="tabSprites" class="hidden space-y-3">
         <div class="bg-[#161222] border border-amber-700/40 rounded-2xl p-3.5 text-xs text-stone-300 space-y-1.5">
-          <div class="font-extrabold text-amber-300">📁 GitHub `assets/` & Mobil-opplasting</div>
-          <p>Spillet laster automatisk filer fra <code class="text-amber-200">assets/hero/</code>, <code class="text-amber-200">assets/weapons/</code> og <code class="text-amber-200">assets/dungeon/</code> hvis de finnes i repoet ditt. Hvit bakgrunn fjernes automatisk!</p>
+          <div class="font-extrabold text-amber-300">📁 GitHub `Assets/` & Mobil-opplasting</div>
+          <p>Spillet laster automatisk filer fra <code class="text-amber-200">Assets/hero/</code>, <code class="text-amber-200">Assets/weapons/</code> og <code class="text-amber-200">Assets/dungeon/</code> i repoet ditt (og støtter også <code class="text-stone-400">assets/</code>). Hvit bakgrunn og tekst nederst fjernes automatisk!</p>
         </div>
 
         <!-- Direction Preview Tester -->
@@ -411,14 +413,14 @@
     // 2. SPRITE & ASSET PIPELINE (4-DIR HERO + SEPARATE WEAPONS + DUNGEON BG)
     // =========================================================================
     const ASSET_DEFS = [
-      { key: 'hero_south', label: 'Hero: South (Front)', path: 'assets/hero/hero_south.png', group: 'hero', dir: 'south' },
-      { key: 'hero_north', label: 'Hero: North (Rygg)', path: 'assets/hero/hero_north.png', group: 'hero', dir: 'north' },
-      { key: 'hero_east',  label: 'Hero: East (Høyre)', path: 'assets/hero/hero_east.png',  group: 'hero', dir: 'east' },
-      { key: 'hero_west',  label: 'Hero: West (Venstre)', path: 'assets/hero/hero_west.png',  group: 'hero', dir: 'west' },
-      { key: 'sword_1',    label: 'Våpen Tier 1 (Shortsword)', path: 'assets/weapons/sword_1.png',  group: 'weapon', tier: 'tier1' },
-      { key: 'sword_10',   label: 'Våpen Tier 2 (Broadsword)', path: 'assets/weapons/sword_10.png', group: 'weapon', tier: 'tier2' },
-      { key: 'sword_30',   label: 'Våpen Tier 3 (Flame Sword)', path: 'assets/weapons/sword_30.png', group: 'weapon', tier: 'tier3' },
-      { key: 'dungeon_bg', label: 'Dungeon Bakgrunnskart', path: 'assets/dungeon/dungeon_bg.png', group: 'dungeon' }
+      { key: 'hero_south', label: 'Hero: South (Front)', path: 'Assets/hero/hero_south.png', altPath: 'assets/hero/hero_south.png', group: 'hero', dir: 'south' },
+      { key: 'hero_north', label: 'Hero: North (Rygg)', path: 'Assets/hero/hero_north.png', altPath: 'assets/hero/hero_north.png', group: 'hero', dir: 'north' },
+      { key: 'hero_east',  label: 'Hero: East (Høyre)', path: 'Assets/hero/hero_east.png',  altPath: 'assets/hero/hero_east.png',  group: 'hero', dir: 'east' },
+      { key: 'hero_west',  label: 'Hero: West (Venstre)', path: 'Assets/hero/hero_west.png',  altPath: 'assets/hero/hero_west.png',  group: 'hero', dir: 'west' },
+      { key: 'sword_1',    label: 'Våpen Tier 1 (Shortsword)', path: 'Assets/weapons/sword_1.png',  altPath: 'assets/weapons/sword_1.png',  group: 'weapon', tier: 'tier1' },
+      { key: 'sword_10',   label: 'Våpen Tier 2 (Broadsword)', path: 'Assets/weapons/sword_10.png', altPath: 'assets/weapons/sword_10.png', group: 'weapon', tier: 'tier2' },
+      { key: 'sword_30',   label: 'Våpen Tier 3 (Flame Sword)', path: 'Assets/weapons/sword_30.png', altPath: 'assets/weapons/sword_30.png', group: 'weapon', tier: 'tier3' },
+      { key: 'dungeon_bg', label: 'Dungeon Bakgrunnskart', path: 'Assets/dungeon/dungeon_bg.png', altPath: 'assets/dungeon/dungeon_bg.png', group: 'dungeon' }
     ];
 
     const SPRITES = {
@@ -494,7 +496,7 @@
           img.src = savedDataUrl;
           return;
         }
-        // 2. Otherwise try relative path in assets/ folder
+        // 2. Try primary path ('Assets/...') and fallback to lowercase ('assets/...')
         const img = new Image();
         img.onload = () => {
           const clean = stripWhiteBackground(img, def.group !== 'dungeon');
@@ -502,7 +504,12 @@
           renderAssetSlotsUI();
         };
         img.onerror = () => {
-          SPRITES.status[def.key] = 'fallback';
+          if (def.altPath && img.src.indexOf(def.altPath) === -1) {
+            img.src = def.altPath;
+          } else {
+            SPRITES.status[def.key] = 'fallback';
+            renderAssetSlotsUI();
+          }
         };
         img.src = def.path;
       });
@@ -873,12 +880,12 @@
     // =========================================================================
     const canvas = document.getElementById('gameCanvas');
     const ctx = canvas.getContext('2d');
-    let viewW = window.innerWidth;
-    let viewH = window.innerHeight;
+    let viewW = document.documentElement.clientWidth || window.innerWidth;
+    let viewH = document.documentElement.clientHeight || window.innerHeight;
 
     function resizeCanvas() {
-      viewW = window.innerWidth;
-      viewH = window.innerHeight;
+      viewW = document.documentElement.clientWidth || window.innerWidth;
+      viewH = document.documentElement.clientHeight || window.innerHeight;
       canvas.width = viewW;
       canvas.height = viewH;
     }
@@ -2405,9 +2412,9 @@
       container.innerHTML = '';
       ASSET_DEFS.forEach(def => {
         const st = SPRITES.status[def.key] || 'fallback';
-        const badge = st === 'assets' ? '<span class="text-[10px] font-bold text-emerald-400">✓ Lastet fra assets/</span>' :
+        const badge = st === 'assets' ? '<span class="text-[10px] font-bold text-emerald-400">✓ Lastet fra Assets/</span>' :
                       st === 'uploaded' ? '<span class="text-[10px] font-bold text-cyan-400">✓ Egendefinert bilde</span>' :
-                                          '<span class="text-[10px] font-bold text-stone-400">Innebygd tegning</span>';
+                                          '<span class="text-[10px] font-bold text-stone-400">Innebygd tegning (viser fallback)</span>';
         const row = document.createElement('div');
         row.className = 'bg-[#15111f] border border-stone-800 rounded-xl p-2.5 flex items-center justify-between gap-2';
         row.innerHTML = `
